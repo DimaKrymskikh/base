@@ -3,11 +3,11 @@
 namespace Base\Foundation;
 
 use Base\Container\Container;
-use Base\Reference\NetworkFunctions;
+use Base\Reference\Filesystem\FilesystemFunctions;
+use Base\Reference\Network\NetworkFunctions;
 use Base\Server\CsrfProtection;
 use Base\Server\ServerRequest;
 use Base\Services\ClockService;
-use Base\Services\FileService;
 use Base\Services\LoggerService;
 use Base\Support\DB\DB;
 use Base\Support\DB\DBhandle;
@@ -31,7 +31,7 @@ final class Application
 
         $this->container->set('requestModule', (new RequestModule($finishedConfig, $serverRequest))->request);
         
-        $loggerService = new LoggerService($finishedConfig->logs, new ClockService(), new FileService());
+        $loggerService = new LoggerService($finishedConfig->logs, new ClockService(), new FilesystemFunctions());
         $this->container->set('loggerService', $loggerService);
         
         // Записываем внешние данные.
