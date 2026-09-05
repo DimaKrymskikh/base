@@ -1,14 +1,17 @@
 <?php
 
+namespace Tests\Router;
+
 use Base\Container\Container;
+use Base\Contracts\Constants\DefaultConfig;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Router\Router;
-use Base\Server\ServerRequestInterface;
 use Base\Support\Options;
 use Base\Support\RequestModule;
 use PHPUnit\Framework\TestCase;
-use Tests\Sources\Controllers\FooController;
-use Tests\Sources\Controllers\BarController;
-use Tests\Sources\config\Config;
+use Testsupport\Http\Controllers\Router\FooController;
+use Testsupport\Http\Controllers\Router\BarController;
+use Testsupport\config\Config;
 
 class RouterTest extends TestCase
 {
@@ -47,7 +50,7 @@ class RouterTest extends TestCase
 
         $action = $this->container->get('action');
         // Дефолтный контроллер
-        $this->assertEquals('App\Controllers\ErrorController', $action->controller);
+        $this->assertEquals(DefaultConfig::ErrorController->value, $action->controller);
         // Определено в Config::getConfigWithModules()
         $this->assertEquals('action', $action->action);
         $this->assertEquals(['Страница не найдена'], $action->actionArguments);

@@ -2,7 +2,7 @@
 
 namespace Base\Services;
 
-use Base\Contracts\File\FileInterface;
+use Base\Reference\Filesystem\FilesystemFunctionsInterface;
 use Psr\Clock\ClockInterface;
 use Psr\Log\AbstractLogger;
 use Psr\Log\LogLevel;
@@ -11,13 +11,13 @@ final class LoggerService extends AbstractLogger
 {
     private object $logs;
     private \DateTimeImmutable $now;
-    private FileInterface $fileService;
+    private FilesystemFunctionsInterface $filesystem;
 
-    public function __construct(object $logs, ClockInterface $clock, FileInterface $fileService)
+    public function __construct(object $logs, ClockInterface $clock, FilesystemFunctionsInterface $filesystem)
     {
         $this->logs = $logs;
         $this->now = $clock->now();
-        $this->fileService = $fileService;
+        $this->filesystem = $filesystem;
     }
     
     /**
@@ -35,7 +35,7 @@ final class LoggerService extends AbstractLogger
                 $this->interpolate($message, $context)
             );
         
-        $this->fileService->put($file, $text, FILE_APPEND);
+        $this->filesystem->filePutContents($file, $text, FILE_APPEND);
     }
     
     /**

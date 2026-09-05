@@ -2,22 +2,33 @@
 
 namespace Base\Server;
 
+use Base\Container\Container;
+use Base\Contracts\Server\FilterRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Session\FlashMessagesSession;
 
+/**
+ * Родительский класс для обработки параметров http-запроса.
+ */
 abstract class BaseFormRequest
 {
+    /**
+     * Параметры запроса, которые сохраняются в сессии для флеш-сообщений.
+     * 
+     * @var array
+     */
     protected array $data;
-    protected ServerRequest $request;
+    protected FilterRequestInterface & ServerRequestInterface $request;
 
     public function __construct()
     {
-        $this->request = new ServerRequest();
+        $this->request = Container::getInstance()->get('serverRequest');
         $this->putRequstData();
         
         $flashMessages = FlashMessagesSession::getInstance();
-        foreach ($this->data as $key => $value) {
-            $flashMessages->setFlashMessage($key, $value);
-        }
+        
+        // Сохраняем $data в сессии.
+        array_walk($this->data, fn (mixed $value, string $key) => $flashMessages->setFlashMessage($key, $value));
     }
     
     public function getData(): array

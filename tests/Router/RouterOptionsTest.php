@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Router;
+
 use Base\Router\RouterOptions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

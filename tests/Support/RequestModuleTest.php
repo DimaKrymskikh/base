@@ -1,10 +1,12 @@
 <?php
 
-use Base\Server\ServerRequestInterface;
+namespace Tests\Support;
+
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Support\Options;
 use Base\Support\RequestModule;
 use PHPUnit\Framework\TestCase;
-use Tests\Sources\config\Config;
+use Testsupport\config\Config;
 
 class RequestModuleTest extends TestCase
 {

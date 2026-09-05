@@ -13,6 +13,11 @@
         <include>
             <directory suffix=".php">src</directory>
         </include>
+        
+        <exclude>
+            <directory>src\Contracts</directory> <!-- Папка с интерфейсами -->
+            <directory>src\Reference</directory> <!-- Папка с оболочками над встроенными php-функциями -->
+        </exclude>
     </source>
     <coverage includeUncoveredFiles="true"
               pathCoverage="true"

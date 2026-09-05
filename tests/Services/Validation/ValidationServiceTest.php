@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Services\Validation;
+
 use Base\Services\Validation\ValidationService;
 use PHPUnit\Framework\TestCase;
 

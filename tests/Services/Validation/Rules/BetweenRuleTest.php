@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Services\Validation\Rules;
+
 use Base\Services\Validation\Rules\BetweenRule;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

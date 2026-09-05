@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Sources\Controllers;
+namespace Testsupport\Http\Controllers\Router;
 
 class FooController
 {

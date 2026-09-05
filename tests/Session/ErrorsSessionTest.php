@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Session;
+
 use Base\Session\ErrorsSession;
 use PHPUnit\Framework\TestCase;
 

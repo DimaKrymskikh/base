@@ -2,7 +2,7 @@
 
 namespace Base\Exceptions;
 
-use Base\Server\ServerRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Session\ErrorsSession;
 
 /**

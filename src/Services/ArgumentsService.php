@@ -9,10 +9,15 @@ final class ArgumentsService
 {
     private array $ctrlArgs;
     private array $actionArgs;
+    private readonly string $controller;
+    public readonly string $action;
 
     public function __construct(string $controller, string $action)
     {
-        $this->execute($controller, $action);
+        $this->controller = $controller;
+        $this->action = $action;
+        
+        $this->execute();
     }
     
     /**
@@ -60,17 +65,15 @@ final class ArgumentsService
     /**
      * Непосредственно задаёт зависимости контроллера и его экшенов.
      * 
-     * @param string $controller
-     * @param string $action
      * @return void
      */
-    private function execute(string $controller, string $action): void
+    private function execute(): void
     {
-        $parametersClass = $this->getParametersClassName($controller);
+        $parametersClass = $this->getParametersClassName($this->controller);
         
-        if (class_exists($parametersClass)) {
+        if (wrapper_class_exists($parametersClass)) {
             // Контроллер этого класса задаёт нужные зависимости.
-            new $parametersClass($this, $action);
+            new $parametersClass($this);
         }
     }
     
@@ -83,8 +86,10 @@ final class ArgumentsService
      */
     private function getParametersClassName(string $controller): string
     {
+        // Заменяется папка.
         $str = mb_ereg_replace('Controllers', 'Parameters', $controller);
         
+        // Заменяется суффикс имени класса.
         return mb_ereg_replace('Controller', 'Parameters', $str);
     }
 }

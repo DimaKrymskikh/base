@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Server;
+namespace Base\Contracts\Server;
 
 interface ServerRequestInterface
 {
@@ -9,6 +9,10 @@ interface ServerRequestInterface
     public function getUri(): string;
     
     public function getProtocol(): string;
+    
+    public function getHost(): string;
+    
+    public function isAjax(): bool;
     
     /**
      * Редирект на исходную страницу.

@@ -2,8 +2,8 @@
 
 namespace Base\Foundation;
 
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Exceptions\HtmlExceptionInterface;
-use Base\Server\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
 
 /**

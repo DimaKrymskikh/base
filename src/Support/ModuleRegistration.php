@@ -29,18 +29,16 @@ final class ModuleRegistration
 
         // Если в модуле не определено какое-то поле, берём главное поле конфигурации
         if($givenModul) {
-            $requestModule = (object) [
+            return $requestModule = (object) [
                 'views_folder' => $givenModul->views_folder ?? $this->config->views_folder,
                 'template' => $givenModul->template ?? $this->config->template,
             ];
+        }
+        
         // Если uri запроса не содержит pattern какого-либо модуля, берём главные поля конфигурации
-        } else {
-            $requestModule = (object) [
+        return $requestModule = (object) [
                 'views_folder' => $this->config->views_folder,
                 'template' => $this->config->template,
             ];
-        }
-        
-        return $requestModule;
     }
 }

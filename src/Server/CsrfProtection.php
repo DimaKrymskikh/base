@@ -2,6 +2,9 @@
 
 namespace Base\Server;
 
+use Base\Contracts\Server\FilterRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
+
 final class CsrfProtection
 {
     public function __construct(

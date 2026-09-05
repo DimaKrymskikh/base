@@ -2,6 +2,8 @@
 
 namespace Base\Server;
 
+use Base\Contracts\Server\FilterRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Utils\ArrayUtils;
 
 final class ServerRequest implements FilterRequestInterface, ServerRequestInterface
@@ -11,14 +13,21 @@ final class ServerRequest implements FilterRequestInterface, ServerRequestInterf
     private string $protocol;
     private string $host;
     private string $httpRefere;
+    private bool $isAjax;
 
     public function __construct()
     {
         $this->method = strtoupper($this->filterInputPost('request_method') ?: filter_input(INPUT_SERVER, 'REQUEST_METHOD'));
+        
         $this->uri = mb_trim(parse_url(filter_input(INPUT_SERVER, 'REQUEST_URI'), PHP_URL_PATH), '/');
+        
         $this->protocol = filter_input(INPUT_SERVER, 'SERVER_PROTOCOL');
+        
         $this->host = filter_input(INPUT_SERVER, 'HTTP_HOST');
+        
         $this->httpRefere = filter_input(INPUT_SERVER, 'HTTP_REFERER') ?? '';
+        
+        $this->isAjax = (bool) filter_input(INPUT_SERVER, 'HTTP_X_REQUESTED_WITH');
     }
     
     #[\Override]
@@ -37,6 +46,18 @@ final class ServerRequest implements FilterRequestInterface, ServerRequestInterf
     public function getProtocol(): string
     {
         return $this->protocol;
+    }
+    
+    #[\Override]
+    public function getHost(): string
+    {
+        return $this->host;
+    }
+    
+    #[\Override]
+    public function isAjax(): bool
+    {
+        return $this->isAjax;
     }
     
     #[\Override]

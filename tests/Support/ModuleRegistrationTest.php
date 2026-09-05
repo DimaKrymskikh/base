@@ -1,10 +1,12 @@
 <?php
 
+namespace Tests\Support;
+
 use Base\Contracts\Constants\DefaultConfig;
 use Base\Support\ModuleRegistration;
 use Base\Support\Options;
 use PHPUnit\Framework\TestCase;
-use Tests\Sources\config\Config;
+use Testsupport\config\Config;
 
 class ModuleRegistrationTest extends TestCase
 {

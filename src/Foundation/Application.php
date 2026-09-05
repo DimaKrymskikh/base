@@ -3,6 +3,7 @@
 namespace Base\Foundation;
 
 use Base\Container\Container;
+use Base\Reference\NetworkFunctions;
 use Base\Server\CsrfProtection;
 use Base\Server\ServerRequest;
 use Base\Services\ClockService;
@@ -41,5 +42,6 @@ final class Application
         (new CsrfProtection($serverRequest))->check();
         
         $this->container->set('db', new DB(DBhandle::getInstance()));
+        $this->container->set('networkFunctions', new NetworkFunctions());
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\ValueObjects\User;
+
 use Base\Exceptions\RuleException;
 use Base\ValueObjects\User\PasswordValue;
 use PHPUnit\Framework\Attributes\DataProvider;

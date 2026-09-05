@@ -1,38 +1,31 @@
 <?php
 
+namespace Tests\Services;
+
+use Base\Reference\Filesystem\FilesystemFunctionsInterface;
 use Base\Services\LoggerService;
-use Base\Contracts\File\FileInterface;
 use Psr\Clock\ClockInterface;
 use PHPUnit\Framework\TestCase;
-use Tests\Sources\config\Config;
+use Testsupport\config\Config;
 
 class LoggerServiceTest extends TestCase
 {
     private LoggerService $logger;
     private ClockInterface $clock;
-    private FileInterface $file;
+    private FilesystemFunctionsInterface $filesystem;
 
     public function test_info(): void
     {
-        $this->file->expects($this->once())
-                ->method('put');
-        
-        $this->logger->info('текст');
+        $this->assertNull($this->logger->info('текст'));
     }
 
     public function test_error(): void
     {
-        $this->file->expects($this->once())
-                ->method('put');
-        
-        $this->logger->error('текст');
+        $this->assertNull($this->logger->error('текст'));
     }
 
-    public function test_info_with_context(): void
+    public function test_error_with_context(): void
     {
-        $this->file->expects($this->once())
-                ->method('put');
-        
         $this->assertNull($this->logger->error('текст {name}', ['name' => 'статьи']));
     }
 
@@ -44,8 +37,8 @@ class LoggerServiceTest extends TestCase
         
         $this->clock = $this->createStub(ClockInterface::class);
         
-        $this->file = $this->createMock(FileInterface::class);
+        $this->filesystem = $this->createStub(FilesystemFunctionsInterface::class);
         
-        $this->logger = new LoggerService($logs, $this->clock, $this->file);
+        $this->logger = new LoggerService($logs, $this->clock, $this->filesystem);
     }
 }

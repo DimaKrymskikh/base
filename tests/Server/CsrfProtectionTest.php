@@ -1,8 +1,10 @@
 <?php
 
+namespace Tests\Server;
+
+use Base\Contracts\Server\FilterRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Server\CsrfProtection;
-use Base\Server\FilterRequestInterface;
-use Base\Server\ServerRequestInterface;
 use PHPUnit\Framework\TestCase;
 
 class CsrfProtectionTest extends TestCase
@@ -42,6 +44,7 @@ class CsrfProtectionTest extends TestCase
         $this->assertNull( (new CsrfProtection($this->serverRequest))->check() );
     }
 
+    #[\Override]
     protected function setUp(): void
     {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -49,6 +52,7 @@ class CsrfProtectionTest extends TestCase
         $this->serverRequest = $this->createStubForIntersectionOfInterfaces([FilterRequestInterface::class, ServerRequestInterface::class]);
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         unset($_SESSION['csrf_token']);

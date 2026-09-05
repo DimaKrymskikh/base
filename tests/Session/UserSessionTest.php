@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Session;
+
 use Base\Services\User\BaseUserServiceInterface;
 use Base\Session\UserSession;
 use PHPUnit\Framework\Attributes\DataProvider;

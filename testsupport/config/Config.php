@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Sources\config;
+namespace Testsupport\config;
 
 class Config
 {

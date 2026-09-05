@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\ValueObjects\Pagination;
+
 use Base\Pagination\Paginator;
 use Base\ValueObjects\Pagination\PerPageValue;
 use PHPUnit\Framework\Attributes\DataProvider;

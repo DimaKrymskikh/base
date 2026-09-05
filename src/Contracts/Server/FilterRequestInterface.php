@@ -1,5 +1,5 @@
 <?php
-namespace Base\Server;
+namespace Base\Contracts\Server;
 
 interface FilterRequestInterface
 {

@@ -8,7 +8,7 @@ abstract class BaseSession
     
     public static function getInstance(): static
     {
-        if (!in_array(static::$instance, self::$arrInstance)) {
+        if (! wrapper_in_array(static::$instance, self::$arrInstance)) {
             static::$instance = new static();
             self::$arrInstance[] = static::$instance;
         }

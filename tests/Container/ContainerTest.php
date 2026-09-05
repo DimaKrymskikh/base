@@ -1,9 +1,11 @@
 <?php
 
+namespace Tests\Container;
+
 use Base\Container\Container;
 use Base\Container\NotFoundContainerException;
 use PHPUnit\Framework\TestCase;
-use Tests\Sources\Container\A;
+use Testsupport\Services\Http\A;
 
 class ContainerTest extends TestCase
 {

@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Services;
+
 use Base\Services\ClockService;
 use PHPUnit\Framework\TestCase;
 

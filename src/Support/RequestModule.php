@@ -2,7 +2,7 @@
 
 namespace Base\Support;
 
-use Base\Server\ServerRequestInterface;
+use Base\Contracts\Server\ServerRequestInterface;
 
 readonly class RequestModule
 {

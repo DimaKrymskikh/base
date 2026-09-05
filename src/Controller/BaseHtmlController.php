@@ -3,6 +3,8 @@
 namespace Base\Controller;
 
 use Base\Container\Container;
+use Base\Contracts\Server\ServerRequestInterface;
+use Base\Reference\Network\NetworkFunctionsInterface;
 use Base\Session\ErrorsSession;
 use Base\Session\FlashMessagesSession;
 
@@ -18,13 +20,20 @@ class BaseHtmlController extends HtmlController
     protected string $viewsFolder;
     // Флэш-сообщения
     protected FlashMessagesSession $flashMessages;
+    
+    private readonly ServerRequestInterface $serverRequest;
+    private readonly NetworkFunctionsInterface $networkFunctions;
 
     public function __construct()
     {
-        $action = Container::getInstance()->get('action');
+        $container = Container::getInstance();
         
+        $action = $container->get('action');
         $this->template = $action->template;
         $this->viewsFolder = $action->viewsFolder;
+        
+        $this->serverRequest = $container->get('serverRequest');
+        $this->networkFunctions = $container->get('networkFunctions');
         
         $this->flashMessages = FlashMessagesSession::getInstance();
     }
@@ -73,13 +82,23 @@ class BaseHtmlController extends HtmlController
     #[\Override]
     protected function conditionalRender(string $file, array $data): string
     {
-        return filter_input(INPUT_SERVER, 'HTTP_X_REQUESTED_WITH') ? $this->renderContent($this->viewsFolder.$file, $data) : $this->render($file, $data);
+        return $this->serverRequest->isAjax() ? $this->renderContent($this->viewsFolder.$file, $data) : $this->render($file, $data);
     }
     
+    /**
+     * Выполняет редирект по $uri.
+     * 
+     * @param string $uri
+     * @param int $code
+     * @return void
+     */
     #[\Override]
     protected function redirect(string $uri, int $code = 303): void
     {
-        header('Location: http://'.filter_input(INPUT_SERVER, 'HTTP_HOST').'/'.trim($uri,'/'), true, $code);
+        $host = $this->serverRequest->getHost();
+        $header = 'Location: http://'.$host.'/'.mb_trim($uri,'/');
+        
+        $this->networkFunctions->header($header, true, $code);
     }
     
     /**

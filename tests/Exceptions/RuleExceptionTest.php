@@ -1,7 +1,9 @@
 <?php
 
+namespace Tests\Exceptions;
+
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Exceptions\RuleException;
-use Base\Server\ServerRequestInterface;
 use Base\Session\ErrorsSession;
 use PHPUnit\Framework\TestCase;
 

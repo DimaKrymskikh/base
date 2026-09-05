@@ -3,9 +3,9 @@
 namespace Tests\Foundation;
 
 use Base\Container\Container;
+use Base\Contracts\Server\ServerRequestInterface;
 use Base\Exceptions\HtmlExceptionInterface;
 use Base\Foundation\ExceptionsHandler;
-use Base\Server\ServerRequestInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 

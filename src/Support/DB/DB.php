@@ -2,10 +2,12 @@
 
 namespace Base\Support\DB;
 
+use Base\Contracts\DB\DBInterface;
+
 /**
  * Класс с методами, выполняющими запрос в базу данных.
  */
-final class DB
+final class DB implements DBInterface
 {
     public const ERR_MESSAGE_FAIL_EXECUTE = "При выполнении подготовленного запроса произошла ошибка.";
     public const ERR_MESSAGE_MULTIPLE_FIELDS = "В запросе извлекается несколько полей.";
@@ -25,6 +27,7 @@ final class DB
      * @param array $params
      * @return void
      */
+    #[\Override]
     public function execute(string $sql, array $params): void
     {
         $this->prepareAndExecute($sql, $params);
@@ -39,6 +42,7 @@ final class DB
      * @return string
      * @throws Exception
      */
+    #[\Override]
     public function selectValue(string $sql, array $params): string
     {
         $sth = $this->prepareAndExecute($sql, $params);
@@ -69,6 +73,7 @@ final class DB
      * @param array $params
      * @return object
      */
+    #[\Override]
     public function selectObject(string $sql, array $params): object
     {
         $sth = $this->prepareAndExecute($sql, $params);
@@ -83,6 +88,7 @@ final class DB
      * @param array $params
      * @return array
      */
+    #[\Override]
     public function selectObjects(string $sql, array $params): array
     {
         $sth = $this->prepareAndExecute($sql, $params);

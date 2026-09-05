@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Sources\Controllers\Html;
+namespace Testsupport\Http\Controllers\Html;
 
 use Base\Controller\BaseHtmlController;
 

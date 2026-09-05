@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\Session;
+
 use Base\Session\FlashMessagesSession;
 use PHPUnit\Framework\TestCase;
 
