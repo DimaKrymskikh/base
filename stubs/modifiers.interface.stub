@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Contracts\Modifiers{{ namespace }};
+
+use App\Modifiers\BaseModifiersInterface;
+
+interface {{ class }}ModifiersInterface extends BaseModifiersInterface
+{
+    
+}

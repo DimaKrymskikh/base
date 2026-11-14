@@ -2,6 +2,8 @@
 
 namespace Base\Reference\Filesystem;
 
+use Base\Contracts\Reference\Filesystem\FilesystemFunctionsInterface;
+
 /**
  * Класс, содержащий оболочки над стандартными функциями файловой системы.
  */
@@ -20,9 +22,9 @@ final class FilesystemFunctions implements FilesystemFunctionsInterface
      * @inheritDoc
      */
     #[\Override]
-    public function filePutContents(string $filename, string $data): int|false
+    public function filePutContents(string $filename, string $data, int $flags = 0): int|false
     {
-        return file_put_contents($filename, $data);
+        return file_put_contents($filename, $data, $flags);
     }
     
     /**

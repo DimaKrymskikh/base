@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Parameters{{ namespace }};
+
+use Base\Support\Parameters;
+
+class {{ class }}Parameters extends Parameters
+{
+    #[\Override]
+    protected function getCtrlArgs(): array
+    {
+        return [];
+    }
+    
+    #[\Override]
+    protected function getActionArgs(string $action): array
+    {
+        return match ($action) {
+            default => []
+        };
+    }
+}

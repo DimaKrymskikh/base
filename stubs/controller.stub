@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Http\Controllers{{ namespace }};
+
+use Base\Controller\BaseHtmlController;
+
+class {{ class }}Controller extends BaseHtmlController
+{
+    public function index(): string
+    {
+        return $this->render('***.php', []);
+    }
+}

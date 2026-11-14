@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Queries{{ namespace }};
+
+use App\Queries\BaseQueries;
+
+final class {{ class }}Queries extends BaseQueries implements {{ class }}QueriesInterface
+{
+    private string $table = '*****';
+    
+    /**
+     * @inheritDoc
+     */
+    #[\Override]
+    public function getById(int $id): object
+    {
+        return $this->getByField('id', $id);
+    }
+    
+    private function getByField(string $field, mixed $value): object
+    {
+        // В запросе не должно быть поля password
+        return $this->db->selectObject(<<<SQL
+                    SELECT
+                        *
+                    FROM $this->table
+                    WHERE $field = :value
+                SQL, [
+                    'value' => $value
+                ]);
+    }
+}

@@ -1,0 +1,19 @@
+<?php
+// bin/manager
+
+use Base\Console\Tools\Runner;
+use Base\Exceptions\Console\NoCommandException;
+
+// Получаем пространство имён вендоров
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+// Выполняем начальные установки.
+require_once dirname(__DIR__).'/bootstrap/console.php';
+
+try {
+    Runner::run($argv);
+} catch(\LogicException $ex) {
+    echo dangerLine($ex->getMessage())."\n";
+} catch (NoCommandException $ex) {
+    echo $ex->getMessage();
+}

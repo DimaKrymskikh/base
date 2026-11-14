@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Http\Requests{{ namespace }};
+
+use Base\Server\BaseFormRequest;
+
+final class {{ class }}Request extends BaseFormRequest
+{
+    #[\Override]
+    protected function putRequstData(): void
+    {
+        
+    }
+}

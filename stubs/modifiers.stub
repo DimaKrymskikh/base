@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Modifiers{{ namespace }};
+
+use App\Modifiers\BaseModifiers;
+
+final class {{ class }}Modifiers extends BaseModifiers implements {{ class }}ModifiersInterface
+{
+    private string $table = '***********';
+}

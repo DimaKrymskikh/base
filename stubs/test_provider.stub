@@ -1,0 +1,42 @@
+<?php
+
+namespace Tests{{ namespace }};
+
+use Base\Exceptions\RuleException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+class {{ class }}Test extends TestCase
+{
+    public static function successProvider(): array
+    {
+        // $par1, $par2
+        return [
+            ['', ''],
+            ['', ''],
+        ];
+    }
+    
+    #[DataProvider('successProvider')]
+    public function test_success(string $par1, string $par2): void
+    {
+        $this->assertEquals($par1, method($par2));
+    }
+    
+    public static function failProvider(): array
+    {
+        // $par
+        return [
+            [''],
+            [''],
+        ];
+    }
+    
+    #[DataProvider('failProvider')]
+    public function test_fail(string $par): void
+    {
+        $this->expectException(RuleException::class);
+        
+        method($par);
+    }
+}

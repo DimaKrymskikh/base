@@ -2,7 +2,7 @@
 
 namespace Tests\Services;
 
-use Base\Reference\Filesystem\FilesystemFunctionsInterface;
+use Base\Contracts\Reference\Filesystem\FilesystemFunctionsInterface;
 use Base\Services\LoggerService;
 use Psr\Clock\ClockInterface;
 use PHPUnit\Framework\TestCase;

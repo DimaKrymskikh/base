@@ -1,6 +1,6 @@
 <?php
 
-namespace Base\Reference\Filesystem;
+namespace Base\Contracts\Reference\Filesystem;
 
 /**
  * Интерфейс оболочек над стандартными функциями файловой системы.
@@ -18,13 +18,15 @@ interface FilesystemFunctionsInterface
     /**
      * Записывает данные в файл.
      * Если путь filename не существует, функция создаст файл.
-     * В противном случае она перезапишет существующий файл.
+     * В противном случае она перезапишет существующий файл, если не установлен флаг FILE_APPEND.
+     * Если установлен флаг FILE_APPEND, данные будут добавлены в существующий файл.
      * 
-     * @param string $filename
-     * @param string $data
+     * @param string $filename Путь к файлу, в который нужно записать данные.
+     * @param string $data Данные для записи.
+     * @param int $flags
      * @return int|false
      */
-    public function filePutContents(string $filename, string $data): int|false;
+    public function filePutContents(string $filename, string $data, int $flags = 0): int|false;
     
     /**
      * Определяет, указывает ли путь на каталог.

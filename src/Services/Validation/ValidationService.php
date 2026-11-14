@@ -2,6 +2,8 @@
 
 namespace Base\Services\Validation;
 
+use Base\Utils\Str;
+
 final class ValidationService
 {
     /**
@@ -16,15 +18,15 @@ final class ValidationService
      */
     public function validate(string $field, string $options, array $messages): array
     {
-        $rules = $this->split($options, '|');
+        $rules = Str::split($options, '|');
         
         $errors = [];
         
         array_map(function ($rule) use (&$errors, $field, $messages) {
             $params = [];
             if (mb_strpos($rule, ':')) {
-                [$ruleName, $paramStr] = $this->split($rule, ':');
-                $params = $this->split($paramStr, ',');
+                [$ruleName, $paramStr] = Str::split($rule, ':');
+                $params = Str::split($paramStr, ',');
             } else {
                 $ruleName = $rule;
             }
@@ -42,19 +44,6 @@ final class ValidationService
         }, $rules);
         
         return $errors;
-    }
-    
-    /**
-     * Разбивает строку $str в массив по разделителю $separator.
-     * У элементов массива удаляются пробелы по краям.
-     * 
-     * @param string $str
-     * @param string $separator
-     * @return array
-     */
-    private function split(string $str, string $separator): array
-    {
-        return array_map('mb_trim', explode($separator, $str));
     }
     
     /**

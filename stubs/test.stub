@@ -1,0 +1,25 @@
+<?php
+
+namespace Tests{{ namespace }};
+
+use PHPUnit\Framework\TestCase;
+
+class {{ class }}Test extends TestCase
+{
+    public function test_success(): void
+    {
+        $this->assertTrue(true);
+    }
+
+    #[\Override]
+    protected function setUp(): void
+    {
+        
+    }
+    
+    #[\Override]
+    protected function tearDown(): void
+    {
+        
+    }
+}

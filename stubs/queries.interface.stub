@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Contracts\Queries{{ namespace }};
+
+use App\Queries\BaseQueriesInterface;
+
+interface {{ class }}QueriesInterface extends BaseQueriesInterface
+{
+    
+}
