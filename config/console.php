@@ -1,8 +1,27 @@
 <?php
 
+use Base\Contracts\Constants\DefaultConfig;
+
 $db = require_once __DIR__.'/db.php';
 
 return (object) [
+    // url приложения должен быть задан обязательно
+    'app_url' => dirname(__DIR__).'/testsupport',
+    
+    // Журналы ('folder' - папка, 'file' - префикс файла)
+    'logs' => (object) [
+        // Активы
+        'assets' => (object) [
+            'folder' => DefaultConfig::LogsAssetsFolder->value,
+            'file' => DefaultConfig::LogsAssetsFile->value,
+        ],
+        // Ошибки и исключения
+        'errors' => (object) [
+            'folder' => DefaultConfig::LogsErrorsFolder->value,
+            'file' => DefaultConfig::LogsErrorsFile->value,
+        ],
+    ],
+    
     'db' => $db,
     'commands' => [
         'make' => [
@@ -34,6 +53,16 @@ return (object) [
                     'description' => 'Создаёт шаблон unit-теста.',
                     'className' => \Base\Console\Commands\Stubs\TestStubCommand::class,
                 ],
+        ],
+        'remove' => [
+            'assets' => (object) [
+                    'description' => 'Удаляет файлы assets в заданном временном диапазоне. У команды два обязательных параметра: начало диапазона, конец диапазона. Формат дат: Y-m-d.',
+                    'className' => \Base\Console\Commands\Cleaning\AssetsRemoveCommand::class,
+            ],
+            'errors' => (object) [
+                    'description' => 'Удаляет файлы errors в заданном временном диапазоне. У команды два обязательных параметра: начало диапазона, конец диапазона. Формат дат: Y-m-d.',
+                    'className' => \Base\Console\Commands\Cleaning\ErrorsRemoveCommand::class,
+            ]
         ]
     ]
 ];

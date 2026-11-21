@@ -53,4 +53,13 @@ final class FilesystemFunctions implements FilesystemFunctionsInterface
     {
         return mkdir($directory, 0777, true);
     }
+    
+    /**
+     * @inheritDoc
+     */
+    #[\Override]
+    public function unlink(string $filename): bool
+    {
+        return unlink($filename);
+    }
 }

@@ -73,4 +73,21 @@ class Config
             'db' => $db,
         ];
     }
+    
+    public static function getConsoleConfig(): object
+    {
+        return (object) [
+            'app_url' => 'test',
+            'logs' => (object) [
+                'assets' => (object) [
+                    'folder' => 'storage/logs/assets',
+                    'file' => 'ass',
+                ],
+                'errors' => (object) [
+                    'folder' => 'storage/logs/errors',
+                    'file' => 'err',
+                ]
+            ],
+        ];
+    }
 }

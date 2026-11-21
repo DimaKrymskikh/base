@@ -15,7 +15,8 @@
         "phpunit/phpunit": "^12.0"
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "manager": "php bin/manager"
     },
     "require": {
         "psr/container": "^2.0",

@@ -2,6 +2,7 @@
 
 namespace Tests{{ namespace }};
 
+use App{{ namespace }}\{{ class }};
 use PHPUnit\Framework\TestCase;
 
 class {{ class }}Test extends TestCase

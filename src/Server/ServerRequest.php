@@ -6,6 +6,9 @@ use Base\Contracts\Server\FilterRequestInterface;
 use Base\Contracts\Server\ServerRequestInterface;
 use Base\Utils\ArrayUtils;
 
+/**
+ * Класс обёртка для получения данных из потока php://input.
+ */
 final class ServerRequest implements FilterRequestInterface, ServerRequestInterface
 {
     private string $method;

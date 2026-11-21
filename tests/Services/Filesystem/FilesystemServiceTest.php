@@ -76,6 +76,22 @@ class FilesystemServiceTest extends TestCase
         $this->assertIsString($this->service->fileGetContents('testfile.php'));
     }
 
+    public function test_success_removeFile(): void
+    {
+        $this->filesystem->method('isFile')->willReturn(true);
+        $this->filesystem->method('unlink')->willReturn(true);
+        
+        $this->assertTrue($this->service->removeFile('testfile.php'));
+    }
+
+    public function test_fail_removeFile(): void
+    {
+        $this->filesystem->method('isFile')->willReturn(false);
+        $this->filesystem->expects($this->never())->method('unlink');
+        
+        $this->assertFalse($this->service->removeFile('testfile.php'));
+    }
+
     #[\Override]
     protected function setUp(): void
     {

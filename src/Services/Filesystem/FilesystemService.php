@@ -51,4 +51,20 @@ final class FilesystemService implements FilesystemServiceInterface
     {
         return $this->filesystem->fileGetContents($filename);
     }
+    
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    public function removeFile(string $filename): bool
+    {
+        // Проверяем наличие файла.
+        // Без этой проверки при вызове unlink появляется 
+        // Warning: unlink(filename): No such file or directory
+        if (!$this->filesystem->isFile($filename)) {
+            return false;
+        }
+        
+        return $this->filesystem->unlink($filename);
+    }
 }

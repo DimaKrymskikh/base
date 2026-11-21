@@ -20,7 +20,7 @@ interface FilesystemServiceInterface
      * Если путь filename не существует, функция создаст файл.
      * В противном случае будет выброшено исключение.
      * 
-     * @param string $filename
+     * @param string $filename Путь к файлу.
      * @param string $data
      * @return int|false
      */
@@ -29,8 +29,17 @@ interface FilesystemServiceInterface
     /**
      * Считывает содержимое файла в строку.
      * 
-     * @param string $filename
+     * @param string $filename Путь к файлу.
      * @return string
      */
     public function fileGetContents(string $filename): string;
+    
+    /**
+     * Функция удаляет файл filename.
+     * Функция возвращает true, если выполнилась успешно, или false, если возникла ошибка.
+     * 
+     * @param string $filename Путь к файлу.
+     * @return bool
+     */
+    public function removeFile(string $filename): bool;
 }

@@ -17,5 +17,10 @@ if(file_exists($options)) {
 // Получаем параметры конфигурации
 $config = require_once __DIR__.'/../config/console.php';
 
+// В конфигурации консольного приложения обязательно должен быть задан url приложения
+if(!isset($config->app_url)) {
+    exit('В конфигурации не задан url приложения');
+}
+
 $container = Container::getInstance();
 $container->set('config', $config);

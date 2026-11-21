@@ -39,7 +39,7 @@ interface FilesystemFunctionsInterface
     /**
      * Сообщает, ведёт ли путь к файлу.
      * 
-     * @param string $filename
+     * @param string $filename Путь к файлу.
      * @return bool
      */
     public function isFile(string $filename): bool;
@@ -51,4 +51,13 @@ interface FilesystemFunctionsInterface
      * @return bool
      */
     public function mkdir(string $directory): bool;
+    
+    /**
+     * Функция удаляет файл filename.
+     * Функция возвращает true, если выполнилась успешно, или false, если возникла ошибка.
+     * 
+     * @param string $filename Путь к файлу.
+     * @return bool
+     */
+    public function unlink(string $filename): bool;
 }
