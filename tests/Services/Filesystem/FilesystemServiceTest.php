@@ -4,6 +4,7 @@ namespace Tests\Services\Filesystem;
 
 use Base\Contracts\Reference\Filesystem\FilesystemFunctionsInterface;
 use Base\Services\Filesystem\FilesystemService;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
 class FilesystemServiceTest extends TestCase
@@ -71,11 +72,13 @@ class FilesystemServiceTest extends TestCase
         $this->service->createFile($file, $text);
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function test_success_fileGetContents(): void
     {
         $this->assertIsString($this->service->fileGetContents('testfile.php'));
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function test_success_removeFile(): void
     {
         $this->filesystem->method('isFile')->willReturn(true);

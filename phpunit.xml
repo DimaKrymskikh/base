@@ -1,7 +1,10 @@
 <phpunit 
-    cacheResult="false"
+    recordTestRunHistory="false"
     displayDetailsOnTestsThatTriggerDeprecations="true"
     displayDetailsOnTestsThatTriggerWarnings="true"
+    displayDetailsOnTestsThatTriggerNotices="true"
+    displayDetailsOnPhpunitDeprecations="true"
+    displayDetailsOnPhpunitNotices="true"
     colors="true"
 >
     <testsuites>

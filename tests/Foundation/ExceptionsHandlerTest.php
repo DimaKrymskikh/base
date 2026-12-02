@@ -6,6 +6,7 @@ use Base\Container\Container;
 use Base\Contracts\Server\ServerRequestInterface;
 use Base\Exceptions\HtmlExceptionInterface;
 use Base\Foundation\ExceptionsHandler;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
@@ -15,6 +16,7 @@ class ExceptionsHandlerTest extends TestCase
     private ServerRequestInterface $request;
     private LoggerInterface $logger;
 
+    #[AllowMockObjectsWithoutExpectations]
     public function test_handle_with_HtmlExceptionInterface(): void
     {
         $e = $this->createMockForIntersectionOfInterfaces([\Throwable::class, HtmlExceptionInterface::class]);
@@ -33,7 +35,7 @@ class ExceptionsHandlerTest extends TestCase
         ];
         $container->set('config', $ob);
         
-        $e = $this->createMock(\Throwable::class);
+        $e = $this->createStub(\Throwable::class);
         
         $this->logger->expects($this->never())->method('error');
         
@@ -52,7 +54,7 @@ class ExceptionsHandlerTest extends TestCase
         ];
         $container->set('config', $ob);
         
-        $e = $this->createMock(\Throwable::class);
+        $e = $this->createStub(\Throwable::class);
         
         $this->logger->expects($this->once())->method('error');
         
